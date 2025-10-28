@@ -9,19 +9,27 @@
         android:id="@+id/etNamaBahan"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nama Bahan" />
+        android:hint="Nama Bahan"
+        android:inputType="textCapWords" />
 
     <EditText
         android:id="@+id/etKategoriBahan"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Kategori Bahan" />
+        android:hint="Kategori Bahan"
+        android:inputType="textCapWords" />
 
     <Button
         android:id="@+id/btnTambahBahan"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Tambah Bahan" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@android:color/darker_gray"
+        android:layout_marginVertical="8dp" />
 
     <ListView
         android:id="@+id/lvBahan"
@@ -30,4 +38,5 @@
         android:layout_weight="1"
         android:divider="@android:color/darker_gray"
         android:dividerHeight="1dp" />
+
 </LinearLayout>
