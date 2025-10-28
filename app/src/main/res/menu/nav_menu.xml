@@ -6,6 +6,11 @@
     tools:showIn="nav_view">
 
     <item
+        android:id="@+id/nav_bahan"
+        android:icon="@drawable/outline_briefcase_meal_24"
+        android:title="Bahan" />
+
+    <item
         android:id="@+id/homeFragment"
         android:icon="@drawable/baseline_home_24"
         android:title="HOME" />

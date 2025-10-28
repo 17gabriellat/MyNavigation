@@ -30,4 +30,9 @@
         android:name="gabby.paba.mynavigation.SettingFragment"
         android:label="Setting"
         tools:layout="@layout/fragment_setting" />
+    <fragment
+        android:id="@+id/nav_bahan"
+        android:name="gabby.paba.mynavigation.ui.bahan.BahanFragment"
+        android:label="Bahan"
+        tools:layout="@layout/fragment_bahan" />
 </navigation>
