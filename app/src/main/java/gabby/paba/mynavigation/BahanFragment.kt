@@ -1,5 +1,6 @@
 package gabby.paba.mynavigation
 
+import android.app.AlertDialog
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -60,6 +61,26 @@ class BahanFragment : Fragment() {
         adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, mutableListOf())
         lvBahan.adapter = adapter
 
+        lvBahan.setOnItemClickListener { _, _, position, _ ->
+            val bahan = dataBahan[position]
+            showEditDialog(position, bahan)
+        }
+
+        lvBahan.setOnItemLongClickListener { _, _, position, _ ->
+            val bahan = dataBahan[position]
+            AlertDialog.Builder(requireContext())
+                .setTitle("Hapus Bahan")
+                .setMessage("Apakah kamu yakin ingin menghapus ${bahan.first}?")
+                .setPositiveButton("Ya") { _, _ ->
+                    dataBahan.removeAt(position)
+                    adapter.remove(adapter.getItem(position))
+                    Toast.makeText(requireContext(), "Bahan dihapus", Toast.LENGTH_SHORT).show()
+                }
+                .setNegativeButton("Batal", null)
+                .show()
+            true
+        }
+
         btnTambah.setOnClickListener {
             val nama = etNama.text.toString().trim()
             val kategori = etKategori.text.toString().trim()
@@ -75,6 +96,32 @@ class BahanFragment : Fragment() {
         }
 
         return view
+    }
+
+    private fun showEditDialog(position: Int, bahan: Pair<String, String>) {
+        val etNewKategori = EditText(requireContext())
+        etNewKategori.hint = "Kategori baru"
+        etNewKategori.setText(bahan.second)
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Edit Kategori untuk ${bahan.first}")
+            .setView(etNewKategori)
+            .setPositiveButton("Simpan") { _, _ ->
+                val kategoriBaru = etNewKategori.text.toString().trim()
+                if (kategoriBaru.isNotEmpty()) {
+                    dataBahan[position] = Pair(bahan.first, kategoriBaru)
+
+                    // update tampilan di ListView
+                    adapter.insert("${bahan.first} - $kategoriBaru", position)
+                    adapter.remove(adapter.getItem(position + 1))
+
+                    Toast.makeText(requireContext(), "Kategori diperbarui!", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(requireContext(), "Kategori tidak boleh kosong!", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Batal", null)
+            .show()
     }
 
     companion object {
